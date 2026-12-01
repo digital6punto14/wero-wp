@@ -9,6 +9,7 @@ Procedura per mettere online `https://we-ro.it`, da un WordPress vuoto al sito p
 | `wero-theme.zip` | Il tema (aspetto del sito) | Aspetto › Temi › Aggiungi tema › Carica tema |
 | `wero-core.zip` | Il plugin del sito (progetti, report, blocchi, impostazioni, SEO) | Plugin › Aggiungi nuovo › Carica plugin |
 | `wero-installer.zip` | Plugin **temporaneo** che importa i contenuti iniziali. Si elimina dopo l'uso | Plugin › Aggiungi nuovo › Carica plugin |
+| `plugin/*.zip` | I 6 plugin richiesti, scaricati da wordpress.org (vedi punto 2) | Plugin › Aggiungi nuovo › Carica plugin |
 
 Se gli zip vanno rifatti (dopo una modifica al codice):
 
@@ -47,7 +48,22 @@ La procedura è stata provata per intero su un WordPress pulito (25/11/2026): in
 
 ## 2. I sei plugin
 
-Plugin › Aggiungi nuovo: cerca, installa e **attiva**, in quest'ordine:
+Due modi: dalla bacheca (consigliato, scarica sempre l'ultima versione) oppure dagli zip già pronti in `consegna/plugin/`, utili se l'hosting non raggiunge wordpress.org.
+
+**Zip in `consegna/plugin/`** (scaricati da wordpress.org il 01/12/2026):
+
+| File | Plugin | Versione | Richiede |
+|---|---|---|---|
+| `advanced-custom-fields.zip` | Advanced Custom Fields (gratuito) | 6.8.12 | WP 6.2, PHP 7.4 |
+| `contact-form-7.zip` | Contact Form 7 | 6.2.6 | **WP 7.1, PHP 8.3** |
+| `wordpress-seo.zip` | Yoast SEO | 28.9 | **WP 7.0**, PHP 7.4 |
+| `site-mailer.zip` | Site Mailer | 1.4.8 | WP 6.7, PHP 7.4 |
+| `cookiez.zip` | Cookie Consent | 0.0.12 | WP 6.7, PHP 7.4 |
+| `image-optimization.zip` | Image Optimizer | 1.7.8 | WP 6.7, PHP 7.4 |
+
+Si caricano da Plugin › Aggiungi nuovo › **Carica plugin**, uno alla volta, poi **Attiva**. Dopo l'installazione, Bacheca › Aggiornamenti porta ognuno all'ultima versione: gli zip invecchiano, wordpress.org no.
+
+**Dalla bacheca:** Plugin › Aggiungi nuovo: cerca, installa e **attiva**, in quest'ordine:
 
 1. **Advanced Custom Fields** (di WP Engine; versione gratuita)
 2. **Contact Form 7**

@@ -6,3 +6,4 @@ html-source/skills-lock.json
 html-source/.claude/
 html-source/.agents/
 !consegna/*.zip
+!consegna/plugin/*.zip
