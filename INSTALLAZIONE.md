@@ -60,6 +60,10 @@ Due modi: dalla bacheca (consigliato, scarica sempre l'ultima versione) oppure d
 | `site-mailer.zip` | Site Mailer | 1.4.8 | WP 6.7, PHP 7.4 |
 | `cookiez.zip` | Cookie Consent | 0.0.12 | WP 6.7, PHP 7.4 |
 | `image-optimization.zip` | Image Optimizer | 1.7.8 | WP 6.7, PHP 7.4 |
+| `google-site-kit.zip` | Site Kit by Google (facoltativo, per Google Analytics) | 1.193.0 | WP 5.2, PHP 7.4 |
+| `angie.zip` | Angie – Agentic AI di Elementor (facoltativo) | 1.1.20 | WP 6.9, PHP 7.4 |
+
+Site Kit e Angie sono **facoltativi**: il sito funziona senza. Installali dopo l'importazione dei contenuti (punto 4) e configurali come indicato in PLUGIN-IMPOSTAZIONI.md.
 
 Si caricano da Plugin › Aggiungi nuovo › **Carica plugin**, uno alla volta, poi **Attiva**. Dopo l'installazione, Bacheca › Aggiornamenti porta ognuno all'ultima versione: gli zip invecchiano, wordpress.org no.
 

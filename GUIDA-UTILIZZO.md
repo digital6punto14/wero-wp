@@ -328,6 +328,7 @@ Il banner dei cookie è gestito da Cookie Consent, voce **Cookiez** nel menu a s
 ## 12. Cosa non fare
 
 - **Non installare page builder** (Elementor e simili), **altri plugin SEO**, altri banner cookie o plugin SMTP. Sono tutti già coperti.
+- **Se usi Angie** (l'assistente AI di Elementor): chiedigli contenuti a blocchi, mai “pagine Elementor”, e non fargli modificare tema, plugin o codice del sito senza un backup. Dettagli in PLUGIN-IMPOSTAZIONI.md, sezione 9.
 - **Non usare i blocchi HTML personalizzato, Shortcode o Classico.** Sono già nascosti; se ne servisse uno, chiedi allo sviluppatore.
 - **Non cambiare tema.** Il tema WeRo e il plugin WeRo Core lavorano insieme.
 - **Non disattivare WeRo Core:** spariscono sfera, timeline, loghi e i campi dei progetti. I contenuti restano, ma non si vedono.

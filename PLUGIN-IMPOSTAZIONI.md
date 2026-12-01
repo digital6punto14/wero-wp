@@ -13,6 +13,8 @@ Sei plugin, tutti dalla directory di WordPress, più il plugin del progetto `wer
 | Site Mailer | `site-mailer` | Invio affidabile delle email del sito, con registro |
 | Cookie Consent | `cookiez` | Banner e blocco dei servizi di terze parti fino al consenso |
 | Image Optimizer | `image-optimization` | Compressione e WebP delle immagini caricate |
+| Site Kit by Google *(facoltativo)* | `google-site-kit` | Google Analytics 4 con Consent Mode (sezione 8) |
+| Angie *(facoltativo)* | `angie` | Assistente AI di Elementor in bacheca (sezione 9) |
 | WeRo Core | `wero-core` | Plugin del progetto |
 
 Requisiti del server: **WordPress 7.1+ e PHP 8.3+** (D37).
@@ -148,6 +150,24 @@ Nel Playground è solo installato e attivo.
 | | Pagina “Scarica i report” | Scarica i report (`/scarica-report/`) | — |
 | | Disattiva gli emoji | Attivo | — |
 
+## 8. Site Kit by Google (facoltativo, D33)
+
+Serve per Google Analytics 4 (e Search Console, se la volete collegare).
+- ☐ Site Kit › Collega con l'account Google del cliente; attiva il modulo **Analytics** e crea o scegli la proprietà GA4.
+- ☐ Site Kit › Impostazioni › **Consent Mode: attiva**. Senza, GA4 partirebbe prima del consenso.
+- ☐ Cookie Consent (Cookiez): rilancia la **scansione** e verifica che i cookie di Google Analytics siano nella categoria **Analitici**; poi aggiorna la tabella nella Cookie policy.
+- ☐ Non attivare in Site Kit funzioni che duplicano Yoast (per esempio inserimento di meta o sitemap): Yoast resta l'unico strumento SEO.
+- ☐ Prova in incognito: rifiutando i cookie, nessuna richiesta a `google-analytics.com` / `googletagmanager.com` (Strumenti per sviluppatori › Rete).
+
+## 9. Angie – Agentic AI di Elementor (facoltativo)
+
+Assistente AI che lavora dentro la bacheca: crea contenuti, codice e pagine su richiesta. **Non richiede il page builder Elementor** e funziona con l'editor a blocchi, ma si collega a un account Elementor e usa servizi cloud di Elementor.
+- ☐ Collegalo all'account Elementor del cliente; usalo solo con utenti **amministratori**.
+- ☐ Chiedigli contenuti **a blocchi** (Gutenberg), mai “pagine Elementor”: il sito è costruito a blocchi e senza il page builder quelle pagine non si vedrebbero correttamente.
+- ☐ Non fargli modificare tema e plugin WeRo, né creare snippet di codice sul sito online senza averli provati: le modifiche si perdono al prossimo aggiornamento e possono rompere il sito. Prima di ogni lavoro importante, **backup**.
+- ☐ Privacy: quello che gli scrivi e i dati del sito che legge passano dai servizi di Elementor. Verificalo con il titolare del trattamento (6.14) prima di usarlo con dati personali, per esempio le richieste arrivate dai moduli.
+- ☐ Se un giorno lo disattivi, i contenuti che ha creato restano.
+
 ## Plugin da non installare
 - Elementor e altri page builder.
 - Altri plugin SEO, schema o sitemap.
@@ -155,4 +175,4 @@ Nel Playground è solo installato e attivo.
 - Altri plugin SMTP.
 - Altri ottimizzatori di immagini o di cache del frontend senza averli provati su uno staging.
 
-Eccezione già decisa: **Site Kit by Google** per GA4 (D33), da configurare con la Consent Mode.
+Eccezioni già decise: **Site Kit by Google** per GA4 (D33), da configurare con la Consent Mode, e **Angie** (D60), solo per amministratori e senza creare pagine Elementor.
