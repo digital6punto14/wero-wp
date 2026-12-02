@@ -45,3 +45,9 @@
 
 /* progetti: riquadro "Diventa partner" dopo "Altri progetti" (come l'originale) */
 .wero-more + .wp-block-template-part { margin-block-start: var(--wp--preset--spacing--block) !important; }
+
+/* Le schede dei loghi (blocco Loghi dei partner) si aprono sotto il logo e scendono sulla sezione
+   successiva: il gruppo che le contiene sta sopra i blocchi che vengono dopo. Serve perché la
+   comparsa allo scroll (N1) rende ogni blocco della sezione un livello a sé. */
+.wero-founders,
+.wero-section > :has(.wero-partners) { position: relative; z-index: 2; }
