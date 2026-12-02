@@ -1,6 +1,10 @@
 <?php
 /**
- * Tassonomia "Mondo" (Robotics Intelligence, Conversation & Events, Language & Design).
+ * Mondi (Robotics Intelligence, Conversation & Events, Language & Design).
+ *
+ * Dalla 0.3.0 i mondi sono le sottocategorie della categoria "Progetto" (vedi Projects).
+ * La vecchia tassonomia "mondo" resta registrata, nascosta, solo per la migrazione
+ * e come copia dei dati di prima.
  *
  * @package WeroCore
  */
@@ -26,8 +30,8 @@ final class Taxonomies {
 	 */
 	public static function register_taxonomies(): void {
 		register_taxonomy(
-			'mondo',
-			array( 'progetto', 'report' ),
+			Projects::LEGACY_TAX,
+			array( 'post', Projects::LEGACY_TYPE, 'report' ),
 			array(
 				'labels'             => array(
 					'name'          => __( 'Mondi', 'wero-core' ),
@@ -39,12 +43,12 @@ final class Taxonomies {
 					'search_items'  => __( 'Cerca mondi', 'wero-core' ),
 					'not_found'     => __( 'Nessun mondo', 'wero-core' ),
 				),
-				'description'        => __( 'I tre mondi di WeRo: card della home e filtri dei progetti.', 'wero-core' ),
+				'description'        => __( 'Vecchi mondi (prima della 0.3.0). Ora i mondi sono le sottocategorie di “Progetto”.', 'wero-core' ),
 				'public'             => false,
 				'publicly_queryable' => false,
-				'show_ui'            => true,
-				'show_in_rest'       => true,
-				'show_admin_column'  => true,
+				'show_ui'            => false,
+				'show_in_rest'       => false,
+				'show_admin_column'  => false,
 				'hierarchical'       => true,
 				'rewrite'            => false,
 			)
@@ -57,15 +61,7 @@ final class Taxonomies {
 	 * @return \WP_Term[]
 	 */
 	public static function worlds(): array {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'mondo',
-				'hide_empty' => false,
-			)
-		);
-		if ( ! is_array( $terms ) ) {
-			return array();
-		}
+		$terms = Projects::world_terms();
 		usort(
 			$terms,
 			static function ( \WP_Term $a, \WP_Term $b ): int {
@@ -78,12 +74,24 @@ final class Taxonomies {
 	}
 
 	/**
-	 * Primo mondo di un contenuto.
+	 * Mondo di un contenuto (progetto o report): la sua prima sottocategoria di "Progetto".
+	 * Se c'è una categoria principale di Yoast tra i mondi, vale quella.
 	 *
 	 * @param int $post_id Contenuto.
 	 */
 	public static function world_of( int $post_id ): ?\WP_Term {
-		$terms = get_the_terms( $post_id, 'mondo' );
-		return ( is_array( $terms ) && $terms ) ? $terms[0] : null;
+		$terms = get_the_terms( $post_id, 'category' );
+		if ( ! is_array( $terms ) ) {
+			return null;
+		}
+		$root    = Projects::root();
+		$primary = (int) get_post_meta( $post_id, '_yoast_wpseo_primary_category', true );
+		$worlds  = array_values( array_filter( $terms, static fn( \WP_Term $t ): bool => $root && (int) $t->parent === $root->term_id ) );
+		foreach ( $worlds as $w ) {
+			if ( $w->term_id === $primary ) {
+				return $w;
+			}
+		}
+		return $worlds[0] ?? null;
 	}
 }

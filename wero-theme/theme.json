@@ -508,28 +508,28 @@
 			"name": "progetto-articolo",
 			"title": "Progetto – Articolo",
 			"postTypes": [
-				"progetto"
+				"post"
 			]
 		},
 		{
 			"name": "progetto-articolo-complesso",
 			"title": "Progetto – Articolo complesso",
 			"postTypes": [
-				"progetto"
+				"post"
 			]
 		},
 		{
 			"name": "progetto-video",
 			"title": "Progetto – Video",
 			"postTypes": [
-				"progetto"
+				"post"
 			]
 		},
 		{
 			"name": "progetto-podcast",
 			"title": "Progetto – Podcast",
 			"postTypes": [
-				"progetto"
+				"post"
 			]
 		}
 	],

@@ -5,7 +5,7 @@
  * Categories: wero-progetti
  * Description: Sequenza di blocchi racconto: immagine e testo alternati, un video in loop e un blocco largo.
  * Block Types: core/post-content
- * Post Types: progetto
+ * Post Types: post
  * Viewport Width: 1280
  *
  * @package WeroTheme

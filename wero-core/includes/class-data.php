@@ -25,8 +25,8 @@ final class Data {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function projects( string $world = '', int $limit = 50 ): array {
-		$args = array(
-			'post_type'      => 'progetto',
+		$args = Projects::query_args(
+			array(
 			'post_status'    => 'publish',
 			'posts_per_page' => max( 1, min( 100, $limit ) ),
 			'orderby'        => array(
@@ -34,15 +34,11 @@ final class Data {
 				'date'       => 'DESC',
 			),
 			'no_found_rows'  => true,
+			)
 		);
 		if ( '' !== $world ) {
-			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery
-				array(
-					'taxonomy' => 'mondo',
-					'field'    => 'slug',
-					'terms'    => sanitize_title( $world ),
-				),
-			);
+			// Mondo = sottocategoria di Progetto (category_name include anche le sue figlie).
+			$args['category_name'] = sanitize_title( $world );
 		}
 		return array_map(
 			static function ( \WP_Post $p ): array {

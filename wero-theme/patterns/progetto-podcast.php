@@ -5,7 +5,7 @@
  * Categories: wero-progetti
  * Description: Note dell’episodio, trascrizione apribile e ospiti a lato. Copertina, player e piattaforme si compilano dai campi.
  * Block Types: core/post-content
- * Post Types: progetto
+ * Post Types: post
  * Viewport Width: 1280
  *
  * @package WeroTheme

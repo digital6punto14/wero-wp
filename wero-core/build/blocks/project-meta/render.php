@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 use Wero\Core\Blocks;
 use Wero\Core\Fields;
+use Wero\Core\Projects;
 use Wero\Core\Media;
 use Wero\Core\Taxonomies;
 
@@ -35,7 +36,7 @@ $wero_var   = 'card' === ( $attributes['variant'] ?? 'bar' ) ? 'card' : 'bar';
 		<?php if ( ! empty( $attributes['showHome'] ) ) : ?>
 			<a class="wero-meta__back" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span aria-hidden="true">←</span> <?php esc_html_e( 'Torna alla home', 'wero-core' ); ?></a>
 		<?php endif; ?>
-		<a class="wero-meta__back is-secondary" href="<?php echo esc_url( (string) get_post_type_archive_link( 'progetto' ) ); ?>"><?php esc_html_e( 'Tutti i progetti', 'wero-core' ); ?></a>
+		<a class="wero-meta__back is-secondary" href="<?php echo esc_url( Projects::archive_url() ); ?>"><?php esc_html_e( 'Tutti i progetti', 'wero-core' ); ?></a>
 	<?php endif; ?>
 	<p class="wero-meta__info"><?php echo Blocks::world_tag( $wero_world, 'bar' === $wero_var ? 'wero-tag' : 'tag-mini' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<?php

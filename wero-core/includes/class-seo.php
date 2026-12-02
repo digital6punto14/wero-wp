@@ -159,7 +159,7 @@ final class Seo {
 		$graph = is_array( $graph ) ? $graph : array();
 		$page  = isset( $context->canonical ) ? (string) $context->canonical : '';
 
-		if ( is_singular( 'progetto' ) ) {
+		if ( Projects::is_project_view() ) {
 			$id     = get_queried_object_id();
 			$media  = Media::of_post( $id );
 			$format = Data::format( $id );

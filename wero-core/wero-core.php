@@ -3,7 +3,7 @@
  * Plugin Name:       WeRo Core
  * Plugin URI:        https://we-ro.it
  * Description:       Struttura dei contenuti, campi, blocchi, impostazioni e SEO del sito WeRo. Indipendente dal tema: resta valido anche cambiando tema.
- * Version:           0.2.1
+ * Version:           0.3.2
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            WeRo
@@ -19,7 +19,7 @@ namespace Wero\Core;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.1';
+const VERSION = '0.3.2';
 const FILE    = __FILE__;
 define( 'WERO_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WERO_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,7 @@ define( 'WERO_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once WERO_CORE_DIR . 'includes/class-settings.php';
 require_once WERO_CORE_DIR . 'includes/class-post-types.php';
 require_once WERO_CORE_DIR . 'includes/class-taxonomies.php';
+require_once WERO_CORE_DIR . 'includes/class-projects.php';
 require_once WERO_CORE_DIR . 'includes/class-acf.php';
 require_once WERO_CORE_DIR . 'includes/class-fields.php';
 require_once WERO_CORE_DIR . 'includes/class-blocks.php';
@@ -44,6 +45,7 @@ require_once WERO_CORE_DIR . 'includes/class-data.php';
 require_once WERO_CORE_DIR . 'includes/class-seo.php';
 require_once WERO_CORE_DIR . 'includes/class-rest.php';
 require_once WERO_CORE_DIR . 'includes/class-abilities.php';
+require_once WERO_CORE_DIR . 'includes/class-abilities-editor.php';
 
 add_action(
 	'plugins_loaded',
@@ -51,6 +53,7 @@ add_action(
 		Settings::register();
 		Post_Types::register();
 		Taxonomies::register();
+		Projects::register();
 		Acf::register();
 		Blocks::register();
 		Block_Styles::register();
@@ -62,6 +65,7 @@ add_action(
 		Seo::register();
 		Rest::register();
 		Abilities::register();
+		Abilities_Editor::register();
 	}
 );
 

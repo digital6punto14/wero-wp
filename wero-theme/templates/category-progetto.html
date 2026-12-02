@@ -11,7 +11,11 @@
 <p class="has-lead-font-size">Tutti i progetti di WeRo tra ricerca, eventi, linguaggi e design.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":40,"pages":0,"offset":0,"postType":"progetto","order":"desc","orderBy":"date","inherit":true},"className":"is-style-query-cards"} -->
+<!-- wp:group {"className":"wero-project-filters","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group wero-project-filters"></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":1,"query":{"perPage":40,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"is-style-query-cards"} -->
 <div class="wp-block-query is-style-query-cards"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","style":{"border":{"radius":"20px"}}} /-->
 

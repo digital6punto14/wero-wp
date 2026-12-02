@@ -5,7 +5,7 @@
  * Categories: wero-progetti
  * Description: Testo del video con capitoli e persone a lato. Il player si compila dal campo “Link del media”.
  * Block Types: core/post-content
- * Post Types: progetto
+ * Post Types: post
  * Viewport Width: 1280
  *
  * @package WeroTheme

@@ -46,8 +46,13 @@
 /* progetti: riquadro "Diventa partner" dopo "Altri progetti" (come l'originale) */
 .wero-more + .wp-block-template-part { margin-block-start: var(--wp--preset--spacing--block) !important; }
 
-/* Le schede dei loghi (blocco Loghi dei partner) si aprono sotto il logo e scendono sulla sezione
-   successiva: il gruppo che le contiene sta sopra i blocchi che vengono dopo. Serve perché la
-   comparsa allo scroll (N1) rende ogni blocco della sezione un livello a sé. */
-.wero-founders,
-.wero-section > :has(.wero-partners) { position: relative; z-index: 2; }
+/* archivio dei progetti: filtri per mondo (pulsanti come quelli della sfera in home) */
+.wero-project-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.wero-chip {
+  display: inline-flex; align-items: center;
+  border: 1.5px solid var(--wp--preset--color--ink, #15121a); background: transparent; color: var(--wp--preset--color--ink, #15121a);
+  border-radius: 999px; padding: 9px 18px; text-decoration: none;
+  font-size: 14px; font-weight: 600; transition: background .2s, color .2s, border-color .2s;
+}
+.wero-chip:hover, .wero-chip:focus-visible { border-color: var(--wp--preset--color--magenta, #ff00c7); color: var(--wp--preset--color--magenta, #ff00c7); background: rgba(255, 0, 199, .07); }
+.wero-chip.is-on, .wero-chip.is-on:hover { background: var(--wp--preset--gradient--wero, linear-gradient(90deg, #ff3f7a, #ff00c7)); border-color: transparent; color: #fff; }

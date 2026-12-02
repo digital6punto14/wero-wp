@@ -4,7 +4,7 @@ Tags: blocks, custom post types, acf, seo, abilities
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.2.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,8 @@ Content structure, fields, blocks, settings and SEO for the WeRo website, indepe
 
 WeRo Core holds everything that must survive a theme change:
 
-* Custom post types (Project, Report, Partner, Person) and the World taxonomy.
+* Projects are regular posts in the "Progetto" category; the three Worlds are its subcategories (since 0.3.0).
+* Custom post types (Report, Partner, Person).
 * Advanced Custom Fields (free version) field groups stored as JSON in the acf-json folder.
 * 14 dynamic blocks: video hero, project sphere, report timeline, partner logos, player, chapters and more.
 * "Worlds" and "Voices" block styles for Home sections built with core blocks.
@@ -32,6 +33,17 @@ Advanced Custom Fields is needed to edit the fields. Yoast SEO, Contact Form 7, 
 3. Open Settings › WeRo and review the data.
 
 == Changelog ==
+
+= 0.3.2 =
+* Projects archive: the world filters also appear when the archive template has no filters group (theme not updated or template edited in the Site Editor).
+
+= 0.3.1 =
+* Project short description: limit raised from 220 to 400 characters.
+* Projects archive: filter buttons by world (group with class wero-project-filters in the template).
+
+= 0.3.0 =
+* Projects become regular posts in the "Progetto" category; the Worlds become its subcategories (reports use the same categories). Migration with the wero/migrate-projects ability (dry run by default), 301 redirects from the old /progetti/ addresses.
+* New abilities for editors: wero/read-project, wero/update-project.
 
 = 0.2.1 =
 * Compatibility with older browsers: block scripts compiled for Safari 12+ / Chrome 70+, logo row measured in pixels (no container units) and white logos without canvas filters (Safari), aspect-ratio fallbacks for the video player and cards.

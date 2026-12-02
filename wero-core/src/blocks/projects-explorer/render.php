@@ -14,11 +14,12 @@
 defined( 'ABSPATH' ) || exit;
 
 use Wero\Core\Fields;
+use Wero\Core\Projects;
 use Wero\Core\Taxonomies;
 
 $wero_projects = get_posts(
-	array(
-		'post_type'      => 'progetto',
+	Projects::query_args(
+		array(
 		'post_status'    => 'publish',
 		'posts_per_page' => max( 1, (int) ( $attributes['max'] ?? 40 ) ),
 		'orderby'        => array(
@@ -26,6 +27,7 @@ $wero_projects = get_posts(
 			'date'       => 'DESC',
 		),
 		'no_found_rows'  => true,
+		)
 	)
 );
 $wero_worlds   = Taxonomies::worlds();

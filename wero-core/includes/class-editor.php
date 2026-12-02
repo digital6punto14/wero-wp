@@ -7,7 +7,8 @@
  * - Categorie dei pattern del progetto.
  * - Editor (ruolo senza "edit_theme_options"): niente editor di codice e,
  *   nella home, solo modifica dei contenuti (struttura bloccata).
- * - Query Loop "Altri progetti" (classe wero-related): esclude il progetto corrente.
+ * - Query Loop dei progetti ("Altri progetti", archivio): solo articoli della categoria Progetto;
+ *   "Altri progetti" (classe wero-related) esclude il progetto corrente.
  *
  * @package WeroCore
  */
@@ -89,7 +90,13 @@ final class Editor {
 	public static function related_query( array $query, $block ): array {
 		$class      = (string) ( $block->context['query']['className'] ?? '' );
 		$is_related = str_contains( (string) ( $block->parsed_block['attrs']['className'] ?? '' ), 'wero-scroll-mobile' );
-		if ( ( $is_related || str_contains( $class, 'wero-related' ) ) && is_singular( 'progetto' ) ) {
+		// Query del vecchio tipo "progetto" (anche in template salvati nell'Editor del sito) o card dei progetti:
+		// articoli della categoria Progetto.
+		$is_cards = str_contains( $class, 'is-style-query-cards' ) || str_contains( $class, 'wero-related' );
+		if ( Projects::LEGACY_TYPE === ( $query['post_type'] ?? '' ) || ( $is_cards && empty( $query['category_name'] ) && empty( $query['cat'] ) && ! Projects::is_project_archive() ) ) {
+			$query = array_merge( $query, Projects::query_args() );
+		}
+		if ( ( $is_related || str_contains( $class, 'wero-related' ) ) && Projects::is_project_view() ) {
 			// Esclude un solo contenuto (quello aperto) da una query di 3 elementi: impatto trascurabile.
 			$query['post__not_in'] = array_merge( (array) ( $query['post__not_in'] ?? array() ), array( get_queried_object_id() ) );
 			// Stesso ordine della sfera in home (campo Ordine), non gli ultimi creati.
@@ -111,7 +118,7 @@ final class Editor {
 	 */
 	public static function project_placeholder( string $content, array $parsed, $block ): string {
 		$post_id = (int) ( $block->context['postId'] ?? 0 );
-		if ( '' !== trim( $content ) || ! $post_id || 'progetto' !== get_post_type( $post_id ) ) {
+		if ( '' !== trim( $content ) || ! $post_id || ! Projects::is_project( $post_id ) ) {
 			return $content;
 		}
 		$card  = Fields::image( Fields::post( $post_id, 'immagine_card', 0 ), 'large', array( 'alt' => '' ) );

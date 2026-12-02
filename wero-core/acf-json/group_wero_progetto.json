@@ -68,7 +68,7 @@
             "name": "descrizione_breve",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Una frase: compare nella sfera, nella lista e nella griglia della home.",
+            "instructions": "Una o due frasi (max 400 caratteri): compare nella sfera, nella lista e nella griglia della home.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -77,8 +77,8 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": 220,
-            "rows": 3,
+            "maxlength": 400,
+            "rows": 4,
             "placeholder": "",
             "new_lines": ""
         },
@@ -438,7 +438,7 @@
             {
                 "param": "post_type",
                 "operator": "==",
-                "value": "progetto"
+                "value": "post"
             }
         ]
     ],
@@ -449,7 +449,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Dati strutturati dei progetti. Il testo resta nei blocchi.",
+    "description": "Dati strutturati dei progetti (articoli nella categoria Progetto). Il testo resta nei blocchi.",
     "show_in_rest": 1,
-    "modified": 1795615556
+    "modified": 1796217589
 }

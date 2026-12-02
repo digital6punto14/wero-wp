@@ -57,7 +57,7 @@
             {
                 "param": "taxonomy",
                 "operator": "==",
-                "value": "mondo"
+                "value": "category"
             }
         ]
     ],
@@ -68,7 +68,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Bollino e filtro dei progetti. Le card “I tre mondi” si modificano direttamente nella pagina Home.",
+    "description": "Bollino e filtro dei progetti: valgono per le sottocategorie di “Progetto” (i mondi). Le card “I tre mondi” si modificano direttamente nella pagina Home.",
     "show_in_rest": 1,
-    "modified": 1795200000
+    "modified": 1796214083
 }

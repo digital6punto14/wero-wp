@@ -5,7 +5,7 @@
  * Categories: wero-progetti
  * Description: Immagine con didascalia, testo, sottotitolo e citazione. La scheda del progetto a lato si compila dai campi.
  * Block Types: core/post-content
- * Post Types: progetto
+ * Post Types: post
  * Viewport Width: 1280
  *
  * @package WeroTheme

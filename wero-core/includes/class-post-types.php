@@ -1,10 +1,11 @@
 <?php
 /**
- * Tipi di contenuto: Progetto, Report, Partner, Persona.
+ * Tipi di contenuto: Report, Partner, Persona.
+ * I progetti sono articoli normali nella categoria "Progetto" (dalla 0.3.0, vedi Projects).
  * (Le card dei Mondi sono blocchi nella pagina Home; le ex “Voci” sono progetti video, D53.)
  *
  * Registrati nel codice (non dall'interfaccia ACF) per restare sotto controllo di versione.
- * Solo i Progetti hanno pagine pubbliche; gli altri alimentano i blocchi della home.
+ * Report, Partner e Persona non hanno pagine pubbliche: alimentano i blocchi della home.
  *
  * @package WeroCore
  */
@@ -56,24 +57,6 @@ final class Post_Types {
 	 * Registrazione.
 	 */
 	public static function register_post_types(): void {
-		register_post_type(
-			'progetto',
-			array(
-				'labels'        => self::labels( __( 'Progetto', 'wero-core' ), __( 'Progetti', 'wero-core' ) ),
-				'description'   => __( 'Progetti di WeRo: articoli, articoli complessi, video e podcast.', 'wero-core' ),
-				'public'        => true,
-				'show_in_rest'  => true,
-				'has_archive'   => 'progetti',
-				'rewrite'       => array(
-					'slug'       => 'progetti',
-					'with_front' => false,
-				),
-				'menu_icon'     => 'dashicons-portfolio',
-				'menu_position' => 5,
-				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields', 'page-attributes' ),
-			)
-		);
-
 		$hidden = array(
 			'public'              => false,
 			'publicly_queryable'  => false,
@@ -127,13 +110,17 @@ final class Post_Types {
 	}
 
 	/**
-	 * Archivio /progetti/: stesso ordine e stessi progetti della sfera in home
+	 * Archivio dei progetti (categoria Progetto e mondi): stesso ordine e stessi progetti della sfera in home
 	 * (campo "Ordine", poi data), tutti in una pagina come la vista a griglia.
 	 *
 	 * @param \WP_Query $query Query.
 	 */
 	public static function archive_order( \WP_Query $query ): void {
-		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'progetto' ) ) {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_category() ) {
+			return;
+		}
+		$term = $query->get_queried_object();
+		if ( ! Projects::is_project_term( $term ) ) {
 			return;
 		}
 		$query->set(
