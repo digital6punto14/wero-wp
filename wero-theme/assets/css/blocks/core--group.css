@@ -56,3 +56,9 @@
 }
 .wero-chip:hover, .wero-chip:focus-visible { border-color: var(--wp--preset--color--magenta, #ff00c7); color: var(--wp--preset--color--magenta, #ff00c7); background: rgba(255, 0, 199, .07); }
 .wero-chip.is-on, .wero-chip.is-on:hover { background: var(--wp--preset--gradient--wero, linear-gradient(90deg, #ff3f7a, #ff00c7)); border-color: transparent; color: #fff; }
+
+/* Le schede dei loghi (blocco Loghi dei partner) si aprono sotto il logo e scendono sulla sezione
+   successiva: il gruppo che le contiene sta sopra i blocchi che vengono dopo. Serve perché la
+   comparsa allo scroll (N1) rende ogni blocco della sezione un livello a sé. */
+.wero-founders,
+.wero-section > :has(.wero-partners) { position: relative; z-index: 2; }

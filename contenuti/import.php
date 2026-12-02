@@ -69,6 +69,7 @@ final class Wero_Import {
 		$this->report_page();
 		$this->home();
 		$this->navigation();
+		$this->migrate_projects();
 		$this->seo();
 		flush_rewrite_rules( false );
 		$this->log[] = 'Fatto.';
@@ -83,9 +84,10 @@ final class Wero_Import {
 	 * @param string $key  Chiave.
 	 */
 	private function find( string $type, string $key ): int {
+		// Dalla 0.3.0 i progetti diventano articoli (post) dopo la migrazione: li cerco in entrambi i tipi.
 		$found = get_posts(
 			array(
-				'post_type'      => $type,
+				'post_type'      => 'progetto' === $type ? array( 'progetto', 'post' ) : $type,
 				'post_status'    => 'any',
 				'meta_key'       => '_wero_import', // phpcs:ignore WordPress.DB.SlowDBQuery
 				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -114,7 +116,8 @@ final class Wero_Import {
 			$args
 		);
 		if ( $id ) {
-			$args['ID'] = $id;
+			$args['ID']        = $id;
+			$args['post_type'] = get_post_type( $id ); // Un progetto già migrato resta un articolo.
 			wp_update_post( wp_slash( $args ) );
 		} else {
 			$id = (int) wp_insert_post( wp_slash( $args ) );
@@ -738,6 +741,25 @@ CF7;
 		$this->log[] = 'Home: ' . $id;
 	}
 
+	/**
+	 * Dalla 0.3.0 (WeRo Core) i progetti sono articoli nella categoria "Progetto" e i mondi
+	 * sue sottocategorie: converte quelli appena importati con la migrazione del plugin.
+	 */
+	private function migrate_projects(): void {
+		if ( ! class_exists( '\\Wero\\Core\\Projects' ) || ! method_exists( '\\Wero\\Core\\Projects', 'migrate' ) ) {
+			return;
+		}
+		$r       = \Wero\Core\Projects::migrate( false );
+		$done    = count( array_filter( (array) ( $r['projects'] ?? array() ), static fn( $p ) => ! empty( $p['done'] ) ) );
+		$skipped = count( (array) ( $r['projects'] ?? array() ) ) - $done;
+		$this->log[] = 'Progetti convertiti in articoli (categoria Progetto): ' . $done . ( $skipped ? ', saltati: ' . $skipped : '' ) . '.';
+		foreach ( (array) ( $r['log'] ?? array() ) as $line ) {
+			if ( str_starts_with( (string) $line, 'SALTATO' ) || str_starts_with( (string) $line, 'ERRORE' ) ) {
+				$this->log[] = (string) $line;
+			}
+		}
+	}
+
 	/** Yoast SEO: rappresentazione del sito, titoli e descrizioni per tipo, breadcrumb, llms.txt (Fase 5). */
 	private function seo(): void {
 		if ( ! class_exists( 'WPSEO_Options' ) ) {
@@ -759,11 +781,11 @@ CF7;
 			'title-home-wpseo'             => 'WeRo %%sep%% Il primo Robot Communication Studio',
 			'metadesc-home-wpseo'          => $this->data['site']['home_meta'],
 			// Progetti (dai tag dell'originale: "Titolo — WeRo").
-			'title-progetto'               => '%%title%% %%sep%% WeRo',
-			'metadesc-progetto'            => '%%excerpt%%',
-			'schema-article-type-progetto' => 'Article',
-			'title-ptarchive-progetto'     => 'Progetti %%sep%% WeRo',
-			'metadesc-ptarchive-progetto'  => 'Tutti i progetti di WeRo tra ricerca, eventi, linguaggi e design della robotica.',
+			// Progetti = articoli (dalla 0.3.0); archivio = categoria Progetto e mondi.
+			'title-post'                   => '%%title%% %%sep%% WeRo',
+			'metadesc-post'                => '%%excerpt%%',
+			'schema-article-type-post'     => 'Article',
+			'title-tax-category'           => '%%term_title%% %%sep%% WeRo',
 			'title-page'                   => '%%title%% %%sep%% WeRo',
 			'separator'                    => 'sc-mdash',
 			// Breadcrumb (blocco di Yoast nei template interni).

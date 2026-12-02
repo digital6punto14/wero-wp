@@ -93,6 +93,8 @@ Compariranno avvisi rosa “not connected” e un riquadro “Image Optimization
 3. Premi **Importa i contenuti** e attendi circa un minuto, senza chiudere la pagina.
 4. Alla fine compare il registro, che termina con **“Fatto.”**.
 
+Versioni: tema **0.3.2**, WeRo Core **0.3.2**. I progetti vengono importati e subito convertiti in **articoli della categoria “Progetto”** (i mondi sono sottocategorie): nel registro compare “Progetti convertiti in articoli (categoria Progetto): 15.”. In bacheca i progetti si trovano quindi in **Articoli**, e l'archivio è `/category/progetto/` (il vecchio `/progetti/` vi rimanda).
+
 L'importazione crea:
 - le immagini nella Libreria media;
 - i 3 mondi, gli 11 partner, i 15 progetti e i 3 report (con PDF);
