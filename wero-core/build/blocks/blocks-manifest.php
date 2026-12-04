@@ -156,19 +156,47 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'wero/logo-row',
-		'version' => '0.1.0',
+		'version' => '0.2.0',
 		'title' => 'Riga curva dei loghi',
 		'category' => 'wero',
 		'icon' => 'images-alt2',
-		'description' => 'I loghi dei Partner (non founder) scorrono su una riga curva, con l\'etichetta Business o Ricerca. Per aggiungere un logo basta creare un Partner.',
+		'description' => 'I loghi dei Partner scorrono su una riga curva, con l\'etichetta Business o Ricerca. Puoi mostrarli tutti, solo un tipo o solo quelli che scegli; i visitatori possono filtrarli con i pulsanti.',
 		'keywords' => array(
 			'loghi',
 			'partner',
 			'collaboratori',
-			'slider'
+			'slider',
+			'filtro'
 		),
 		'textdomain' => 'wero-core',
 		'attributes' => array(
+			'show' => array(
+				'type' => 'string',
+				'enum' => array(
+					'all',
+					'business',
+					'ricerca',
+					'selected'
+				),
+				'default' => 'all'
+			),
+			'partners' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'integer'
+				),
+				'default' => array(
+					
+				)
+			),
+			'includeFounders' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'showFilters' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'speed' => array(
 				'type' => 'number',
 				'default' => 3.2

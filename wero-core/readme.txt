@@ -4,7 +4,7 @@ Tags: blocks, custom post types, acf, seo, abilities
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ Advanced Custom Fields is needed to edit the fields. Yoast SEO, Contact Form 7, 
 3. Open Settings › WeRo and review the data.
 
 == Changelog ==
+
+= 0.3.3 =
+* Logo row block 0.2.0: show all partners, only Business, only Ricerca or only hand-picked partners (in the chosen order); optional founders; optional filter buttons (Tutti / Business / Ricerca) for visitors; legend shows only the types present. Existing blocks keep working as before.
 
 = 0.3.2 =
 * Projects archive: the world filters also appear when the archive template has no filters group (theme not updated or template edited in the Site Editor).

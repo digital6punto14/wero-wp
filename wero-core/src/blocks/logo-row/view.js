@@ -132,12 +132,12 @@
       build(layout);
       band.style.opacity = '1';
     }
-    var ro = null;
+    var ro = null, check = null;
     if (window.ResizeObserver) {
       ro = new ResizeObserver(function (entries) { var r = entries[0].contentRect; resize(r.width, r.height); });
       ro.observe(root);
     } else {
-      var check = function () { var r = root.getBoundingClientRect(); resize(r.width, r.height); };
+      check = function () { var r = root.getBoundingClientRect(); resize(r.width, r.height); };
       check();
       window.addEventListener('resize', check);
     }
@@ -150,7 +150,7 @@
     });
     io.observe(root);
 
-    return { destroy: function () { if (ro) ro.disconnect(); io.disconnect(); style.remove(); band.remove(); } };
+    return { destroy: function () { if (ro) ro.disconnect(); if (check) window.removeEventListener('resize', check); io.disconnect(); style.remove(); band.remove(); } };
   }
 
   /* ---- WordPress: tessere generate dal logo caricato (logo bianco + etichetta) ---- */
@@ -181,14 +181,37 @@
         y.fillRect(0, 0, m.width, m.height);
         x.drawImage(m, (TILE_W - dw) / 2, 130 + (bh - dh) / 2);
       }
-      try { return { src: c.toDataURL('image/png'), alt: t.alt }; } catch (e) { return { src: t.src, alt: t.alt }; }
+      try { return { src: c.toDataURL('image/png'), alt: t.alt, type: t.type }; } catch (e) { return { src: t.src, alt: t.alt, type: t.type }; }
     });
   }
   function init(root) {
     var o; try { o = JSON.parse(root.dataset.options || '{}'); } catch (e) { return; }
+    var block = root.closest('.wero-logo-row');
+    var buttons = block ? Array.prototype.slice.call(block.querySelectorAll('.wero-logo-filter')) : [];
+    var items = block ? Array.prototype.slice.call(block.querySelectorAll('.wero-logo-row__list li')) : [];
+    var status = block && block.querySelector('.wero-logo-row__status');
+    var all = [], grid = null, current = 'all';
+
+    // Ricostruisce la riga con i soli loghi del tipo scelto ('all' = tutti).
+    function show(type) {
+      var list = type === 'all' ? all : all.filter(function (im) { return im.type === type; });
+      if (!list.length) return;
+      current = type;
+      if (grid) grid.destroy();
+      grid = TiltedGrid(root, { images: list, speed: o.speed, tileHeight: o.tileHeight, aspectRatio: o.aspectRatio, gap: o.gap, axis: o.axis, curve: o.curve, fade: o.fade });
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === type ? 'true' : 'false'); });
+      items.forEach(function (li) { li.hidden = type !== 'all' && li.getAttribute('data-type') !== type; });
+      if (status) status.textContent = list.length + ' ' + (list.length === 1 ? 'logo' : 'loghi');
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { var f = b.getAttribute('data-filter'); if (f !== current) show(f); });
+    });
+
     var go = function () {
       Promise.all((o.tiles || []).map(function (t) { return makeTile(t, o.labels || {}); })).then(function (images) {
-        TiltedGrid(root, { images: images, speed: o.speed, tileHeight: o.tileHeight, aspectRatio: o.aspectRatio, gap: o.gap, axis: o.axis, curve: o.curve, fade: o.fade });
+        all = images;
+        show('all');
+        if (status) status.textContent = '';
       });
     };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();

@@ -214,6 +214,20 @@ I due PDF caricati adesso sono **segnaposto**: sostituiscili con quelli definiti
 
 Per **aggiungere un logo** basta creare un Partner. L'ordine si cambia dal riquadro **Attributi dell'articolo › Ordinamento**, a destra. Per nascondere un logo senza cancellarlo, mettilo in **Bozza**.
 
+#### Riga curva dei loghi: scegliere e filtrare i loghi
+Clicca la riga dei loghi nell'editor (home o qualsiasi pagina) e apri la barra laterale **Blocco**.
+
+**Quali loghi › Mostra:**
+- **Tutti i Partner**: come prima, tutti tranne i founder (con l'interruttore **Includi anche i founder** ci sono anche loro);
+- **Solo Business** o **Solo Ricerca**: solo i partner di quel tipo;
+- **Solo quelli che scelgo**: spunti i loghi dall'elenco (c'è anche **Cerca**). L'ordine sulla riga è quello dell'elenco **Loghi scelti**: lo cambi con le frecce ↑ ↓ e togli un logo con ✕. **Scegli tutti tranne i founder** è un punto di partenza veloce. I partner nuovi non si aggiungono da soli a questa scelta.
+
+**Filtri e legenda:**
+- **Pulsanti di filtro per i visitatori**: sopra la riga compaiono **Tutti / Business / Ricerca** e chi visita il sito sceglie quali loghi vedere. Compaiono solo se nella riga ci sono loghi di entrambi i tipi;
+- senza pulsanti resta la **legenda** (si può spegnere) con i soli tipi presenti.
+
+Puoi mettere più righe dei loghi nella stessa pagina, ognuna con la sua scelta (per esempio una solo Ricerca e una solo Business). Nell'editor la riga si vede ferma e senza loghi: il movimento compare sul sito.
+
 ![Scheda di un partner](guida/15-partner.jpg)
 
 ### Persone
