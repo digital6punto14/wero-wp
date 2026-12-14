@@ -103,6 +103,27 @@
             "append": ""
         },
         {
+            "key": "field_9d2e61b4c7a05",
+            "label": "Riassunto in testata",
+            "name": "nascondi_riassunto",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Il riassunto (pannello Articolo › Riassunto) compare sotto il titolo. Attiva per nasconderlo in questo articolo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Nascondi il riassunto sotto il titolo",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "Nascosto",
+            "ui_off_text": "Visibile"
+        },
+        {
             "key": "field_c5cfc243f530b",
             "label": "Icona della sfera",
             "name": "icona",
@@ -451,5 +472,5 @@
     "active": true,
     "description": "Dati strutturati dei progetti (articoli nella categoria Progetto). Il testo resta nei blocchi.",
     "show_in_rest": 1,
-    "modified": 1796217589
+    "modified": 1796917822
 }
