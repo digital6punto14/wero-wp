@@ -25,6 +25,18 @@
 	.wero-scroller-nav { display: none; }
 }
 
+/* A tutta larghezza dentro il testo di un articolo (es. schema "Foto a scorrimento" nel contenuto):
+   il contenuto dell'articolo non allarga i blocchi "alignfull", quindi la galleria esce dalla colonna
+   da sola. Senza questo, su schermi molto larghi i margini laterali (--edge) occupavano tutta la
+   galleria e le foto restavano larghe 0. */
+.wero-prose > .wp-block-gallery.is-style-gallery-scroller.alignfull {
+	width: auto; max-width: none;
+	margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
+}
+/* La larghezza di ogni foto viene solo da altezza e proporzioni, mai dallo spazio rimasto */
+.wp-block-gallery.is-style-gallery-scroller > .wp-block-image { position: relative; }
+.wp-block-gallery.is-style-gallery-scroller > .wp-block-image img { position: absolute; inset: 0; }
+
 /* Galleria vuota (es. foto del progetto non ancora caricate): non compare sul sito */
 .wp-block-gallery.is-style-gallery-scroller:not(:has(.wp-block-image)) { display: none !important; }
 .wp-block-gallery.is-style-gallery-scroller.is-empty { display: none !important; } /* stesso effetto senza :has (Safari < 15.4, Chrome < 105): classe messa da gallery-scroller.js */

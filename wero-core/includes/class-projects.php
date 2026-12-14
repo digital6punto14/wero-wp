@@ -33,6 +33,12 @@ final class Projects {
 	public const LEGACY_TYPE = 'progetto';
 	public const LEGACY_TAX  = 'mondo';
 
+	/** Opzione: ID della categoria radice (resta valido se il nome o lo slug della categoria cambiano). */
+	public const ROOT_OPTION = 'wero_projects_root';
+
+	/** Slug dei mondi (sottocategorie della radice), per ritrovare la radice se lo slug è cambiato. */
+	private const WORLD_SLUGS = array( 'robotics-intelligence', 'conversation-events', 'language-design' );
+
 	/** Opzione: data della migrazione. */
 	public const MIGRATED = 'wero_projects_migrated';
 
@@ -47,7 +53,25 @@ final class Projects {
 		add_action( 'template_redirect', array( __CLASS__, 'legacy_redirect' ), 1 );
 		add_action( 'init', array( __CLASS__, 'maybe_flush' ), 99 );
 		add_filter( 'render_block_core/group', array( __CLASS__, 'filters' ), 10, 2 );
-		add_filter( 'render_block_core/query', array( __CLASS__, 'filters_fallback' ), 10, 2 );
+		add_filter( 'render_block_core/query', array( __CLASS__, 'filters_fallback' ), 10, 3 );
+		add_action( 'delete_category', array( __CLASS__, 'forget_root' ) );
+		add_filter( 'acf/load_field/key=field_2a282c3e70b29', array( __CLASS__, 'report_relation_field' ) );
+		add_filter( 'render_block_core/post-excerpt', array( __CLASS__, 'maybe_hide_excerpt' ), 10, 3 );
+	}
+
+	/**
+	 * Riassunto sotto il titolo: non compare se nell'articolo è attivo "Nascondi il riassunto".
+	 *
+	 * @param string                $content  Markup del riassunto.
+	 * @param array<string, mixed>  $block    Blocco.
+	 * @param \WP_Block|null        $instance Istanza (contesto postId).
+	 */
+	public static function maybe_hide_excerpt( string $content, array $block, $instance = null ): string {
+		$id = (int) ( $instance->context['postId'] ?? get_the_ID() );
+		if ( ! $id || ! is_singular() || get_queried_object_id() !== $id ) {
+			return $content;
+		}
+		return Fields::post( $id, 'nascondi_riassunto', false ) ? '' : $content;
 	}
 
 	/** @var bool Filtri già stampati nella pagina. */
@@ -60,7 +84,7 @@ final class Projects {
 	 * @param string               $content Markup del loop.
 	 * @param array<string, mixed> $block   Blocco.
 	 */
-	public static function filters_fallback( string $content, array $block ): string {
+	public static function filters_fallback( string $content, array $block, $instance = null ): string {
 		if ( self::$filters_done || ! self::is_project_archive() || empty( $block['attrs']['query']['inherit'] ) ) {
 			return $content;
 		}
@@ -111,12 +135,78 @@ final class Projects {
 
 	/* ---------- categorie ---------- */
 
+	/** @var \WP_Term|null|false Radice già cercata in questa richiesta (false = non ancora). */
+	private static $root = false;
+
 	/**
-	 * Categoria radice "Progetto".
+	 * Categoria radice dei progetti ("Progetto", anche se rinominata o con slug diverso).
+	 * La cerca per ID salvato, poi per slug "progetto", poi come genitore dei mondi; quando
+	 * la trova ne salva l'ID, così rinominarla dalla bacheca non rompe archivio, sfera e link.
 	 */
 	public static function root(): ?\WP_Term {
-		$term = get_term_by( 'slug', self::CATEGORY, 'category' );
-		return $term instanceof \WP_Term ? $term : null;
+		if ( false !== self::$root ) {
+			return self::$root;
+		}
+		$found = null;
+		$id    = (int) get_option( self::ROOT_OPTION, 0 );
+		if ( $id ) {
+			$t     = get_term( $id, 'category' );
+			$found = $t instanceof \WP_Term ? $t : null;
+		}
+		if ( ! $found ) {
+			$t     = get_term_by( 'slug', self::CATEGORY, 'category' );
+			$found = $t instanceof \WP_Term ? $t : null;
+		}
+		if ( ! $found ) {
+			foreach ( self::WORLD_SLUGS as $slug ) {
+				$w = get_term_by( 'slug', $slug, 'category' );
+				if ( $w instanceof \WP_Term && $w->parent ) {
+					$t = get_term( (int) $w->parent, 'category' );
+					if ( $t instanceof \WP_Term ) {
+						$found = $t;
+						break;
+					}
+				}
+			}
+		}
+		if ( $found && (int) $found->term_id !== $id ) {
+			update_option( self::ROOT_OPTION, (int) $found->term_id, false );
+		}
+		self::$root = $found;
+		return $found;
+	}
+
+	/**
+	 * Dimentica la radice letta in questa richiesta (dopo averla creata o modificata).
+	 */
+	public static function reset_root(): void {
+		self::$root = false;
+	}
+
+	/**
+	 * La radice è stata eliminata: si cercherà di nuovo.
+	 *
+	 * @param int $term_id Categoria eliminata.
+	 */
+	public static function forget_root( int $term_id ): void {
+		if ( (int) get_option( self::ROOT_OPTION, 0 ) === $term_id ) {
+			delete_option( self::ROOT_OPTION );
+		}
+		self::reset_root();
+	}
+
+	/**
+	 * Campo "Progetto collegato" dei report: solo articoli della radice, qualunque sia il suo slug.
+	 *
+	 * @param array<string, mixed> $field Campo ACF.
+	 * @return array<string, mixed>
+	 */
+	public static function report_relation_field( array $field ): array {
+		$root = self::root();
+		if ( $root ) {
+			$field['taxonomy'] = array( 'category:' . $root->slug );
+		}
+		return $field;
 	}
 
 	/**
@@ -196,8 +286,7 @@ final class Projects {
 		return array_merge(
 			array(
 				'post_type'     => 'post',
-				'category_name' => self::CATEGORY,
-			),
+			) + ( self::root() ? array( 'cat' => (int) self::root()->term_id ) : array( 'category_name' => self::CATEGORY ) ),
 			$extra
 		);
 	}
@@ -248,7 +337,7 @@ final class Projects {
 	 * @return string[]
 	 */
 	public static function category_templates( array $templates ): array {
-		$own = 'category-' . self::CATEGORY . '.php';
+		$own = 'category-progetto.php'; // Nome del template del tema, non lo slug della categoria.
 		if ( self::is_project_archive() && ! in_array( $own, $templates, true ) ) {
 			$i = array_search( 'category.php', $templates, true );
 			array_splice( $templates, false === $i ? 0 : (int) $i, 0, array( $own ) );
@@ -267,6 +356,15 @@ final class Projects {
 		$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
 		if ( '' !== $home && str_starts_with( $path, $home . '/' ) ) {
 			$path = substr( $path, strlen( $home ) + 1 );
+		}
+		// Vecchio indirizzo dell'archivio se la categoria radice ha cambiato slug: /category/progetto/[mondo/].
+		if ( preg_match( '#^category/' . self::CATEGORY . '(?:/([^/]+))?/?(?:page/\d+/?)?$#', $path, $c ) ) {
+			$world = ! empty( $c[1] ) ? get_term_by( 'slug', sanitize_title( $c[1] ), 'category' ) : null;
+			$link  = $world instanceof \WP_Term && self::is_project_term( $world ) ? get_category_link( $world ) : self::archive_url();
+			if ( is_string( $link ) && '' !== $link ) {
+				wp_safe_redirect( $link, 301 );
+				exit;
+			}
 		}
 		if ( ! preg_match( '#^progetti(?:/([^/]+))?(?:/page/\d+)?$#', $path, $m ) ) {
 			return;
@@ -351,6 +449,7 @@ final class Projects {
 			if ( ! $dry ) {
 				$r    = wp_insert_term( 'Progetto', 'category', array( 'slug' => self::CATEGORY ) );
 				$root = is_wp_error( $r ) ? null : get_term( (int) $r['term_id'], 'category' );
+				self::reset_root();
 			}
 		}
 		$root_id = $root ? (int) $root->term_id : 0;

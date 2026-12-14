@@ -146,7 +146,7 @@ Alcuni contenuti hanno una scheda di **campi** sotto l'editor (ACF): sono i dati
 ![Elenco dei progetti](guida/14-progetti-elenco.jpg)
 
 Ogni progetto ha:
-- **Titolo** e **Riassunto** (pannello a destra): il riassunto è il sottotitolo della testata e la descrizione per Google.
+- **Titolo** e **Riassunto** (pannello a destra): il riassunto è il sottotitolo della testata e la descrizione per Google. Per non mostrarlo sotto il titolo di un articolo, attiva **Nascondi il riassunto sotto il titolo** nei campi sotto l'editor (resta valido per Google).
 - **Immagine in evidenza**: la copertina delle card e dei social. Se manca, compare una copertina di riserva col colore del mondo.
 - **Mondo** (pannello a destra): Robotics Intelligence, Conversation & Events o Language & Design. Decide il colore e il filtro nella sfera.
 - **Template** (pannello a destra › Template): il formato della pagina, uno tra **Articolo**, **Articolo complesso**, **Video** e **Podcast**.
