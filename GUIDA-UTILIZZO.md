@@ -60,7 +60,7 @@ Il titolo “Home” in cima si vede solo nell'editor: serve a riconoscere la pa
 |---|---|
 | Hero (titolo, testo, pulsanti, video) | Testi direttamente; video e copertina nel pannello a destra del blocco “Hero con video” |
 | I tre mondi | Ogni card è un Gruppo: immagine, titolo, testo e pulsante si cambiano direttamente. Il link “Vedi i progetti” ha la forma `#progetti?mondo=robotics-intelligence` (o `conversation-events`, `language-design`) e filtra la sfera. |
-| Progetti (sfera) | Non si modifica qui: legge i **Progetti** (sezione 6) |
+| Progetti (sfera) | Non si modifica qui: legge i **Progetti** (sezione 6). Sul sito la card in primo piano è cliccabile (computer) e toccabile (telefono) e apre il progetto; un clic su un'altra card la porta in primo piano. |
 | Perché / Chi siamo | Testi e immagini direttamente |
 | Report (timeline) | Legge i **Report** (sezione 6). Il pulsante “Scarica il report” porta alla pagina **Scarica i report** |
 | Partner e collaboratori | Leggono i **Partner** (sezione 6) |

@@ -10,7 +10,8 @@
    Sfera di card — port vanilla di CardSphere (Cue cue200),
    ribrandizzata WeRo.
    Trascina / lancia (o frecce) per ruotarla: plana e si ferma con una
-   card progetto ("hero") al centro. Click su una card → in primo piano.
+   card progetto ("hero") al centro. Click su una card → in primo piano;
+   click (o tocco su mobile) sulla card già in primo piano → apre il progetto.
    Rimossi rispetto all'originale: rotella (non ruba lo scroll della
    pagina), doppio click per il tema. Su touch lo scroll verticale
    resta alla pagina (touch-action: pan-y).
@@ -138,7 +139,7 @@
     '.csph:focus-visible{box-shadow:inset 0 0 0 3px ' + MAG + '}' +
     '.csph-c{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;overflow:hidden;backface-visibility:hidden;box-sizing:border-box;box-shadow:0 16px 30px -16px rgba(21,18,26,.38);transition:outline-color .35s ease;outline:3px solid transparent;outline-offset:-3px}' +
     '.csph--lite .csph-c{box-shadow:0 8px 16px -10px rgba(21,18,26,.35);transition:none}' +
-    '.csph-c.is-active{outline-color:rgba(255,0,199,.9)}' +
+    '.csph-c.is-active{outline-color:rgba(255,0,199,.9);cursor:pointer}' +
     
     '.csph-project{background:' + INK + '}' +
     '.csph-icon{background:' + CARD + ';display:grid;place-items:center}' +
@@ -490,17 +491,29 @@
     }
     function flick(vx, vy) { var k = 1 / (F * 0.5); wv = V((vy / Ay) * k, (vx / Ax) * k, 0); }
     function cardAt(t) { var el = t && t.closest ? t.closest('.csph-c') : null; return el ? el._o : null; }
+    // apre la pagina del progetto (Ctrl/Cmd o tasto centrale: nuova scheda)
+    function open(o, e) {
+      var url = o && o.project && o.project.url;
+      if (!url || url === '#') return false;
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) window.open(url, '_blank', 'noopener');
+      else window.location.href = url;
+      return true;
+    }
+    // la card progetto è quella ferma in primo piano?
+    function isFront(o) { return !!(o && o.hero && heroes[current] === o && settled && !snap); }
 
     function onDown(e) {
       if (e.button != null && e.button !== 0) return;
-      if (flatOn()) { drag = { x0: e.clientX, y0: e.clientY, dx: 0, flat: true }; return; }
-      root.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, moved: 0, target: e.target }; snap = null; wv = V(0, 0, 0); settled = false;
+      if (flatOn()) { drag = { x0: e.clientX, y0: e.clientY, dx: 0, flat: true, moved: 0, target: e.target }; return; }
+      var down = cardAt(e.target);
+      root.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, moved: 0, target: e.target, front: isFront(down) ? down : null }; snap = null; wv = V(0, 0, 0); settled = false;
       samples.length = 0; root.classList.add('grabbing'); wake();
     }
     function onMove(e) {
       if (!drag) { var hv = cardAt(e.target); if (hv !== hover) { hover = hv; wake(); } return; }
       if (drag.flat) {   // la card segue il dito in orizzontale (lo scorrimento verticale della pagina resta libero)
         var fx = e.clientX - drag.x0, fy = e.clientY - drag.y0;
+        drag.moved = Math.max(drag.moved, Math.abs(fx) + Math.abs(fy));
         if (Math.abs(fx) > Math.abs(fy)) { drag.dx = fx * 0.6; renderFlat(); }
         return;
       }
@@ -513,13 +526,19 @@
     function onUp(e) {
       if (!drag) return;
       if (drag.flat) {
-        var sw = drag.dx; drag = null;
+        var sw = drag.dx, fm = drag.moved, ft = drag.target; drag = null;
+        // tocco senza trascinare sulla card visibile → apre il progetto
+        if (fm < 10 && e.type === 'pointerup') { var fo = cardAt(ft); if (fo && fo === heroes[current] && open(fo, e)) return; }
         if (Math.abs(sw) > 30) { if (sw < 0) api.next(); else api.prev(); } else renderFlat();
         return;
       }
       root.classList.remove('grabbing');
-      var moved = drag.moved, tgt = drag.target; drag = null; lastInput = performance.now(); wake();
-      if (moved < 6) { var o = cardAt(tgt); startSnap(o && o.hero ? o : null); return; }
+      var moved = drag.moved, tgt = drag.target, wasFront = drag.front; drag = null; lastInput = performance.now(); wake();
+      if (moved < 6) {
+        var o = cardAt(tgt);
+        if (e.type === 'pointerup' && o && o === wasFront && open(o, e)) return;
+        startSnap(o && o.hero ? o : null); return;
+      }
       var span = samples.length > 1 ? Math.max(0.016, (samples[samples.length - 1][0] - samples[0][0]) / 1000) : 0.016;
       var sx = 0, sy = 0; samples.forEach(function (s) { sx += s[1]; sy += s[2]; });
       flick(sx / span, sy / span);
@@ -528,7 +547,8 @@
     function onKey(e) {
       var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (m) { e.preventDefault(); snap = null; settled = false; flick(-m[0] * 1500 * u, -m[1] * 1500 * u); lastInput = performance.now(); wake(); }
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api.next(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (!open(heroes[current], e)) api.next(); }
+      if (e.key === ' ') { e.preventDefault(); api.next(); }
     }
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('pointermove', onMove);
